@@ -1,0 +1,35 @@
+models:
+  image_model: "efficientnet_b3.ra2_in1k"
+  video_model: "swin_base_patch4_window7_224"
+  frequency_model: "efficientnet_b0.ra_in1k"
+  audio_model: "mobilenetv2_100.ra_in1k"
+
+preprocessing:
+  image_size: 224
+  video_fps: 1
+  mel_bins: 128
+  n_fft: 2048
+  hop_length: 512
+  max_video_frames: 60
+  face_detection: true
+
+fusion_weights:
+  image: 0.35
+  video: 0.35
+  frequency: 0.20
+  audio: 0.10
+
+thresholds:
+  authentic: 0.75
+  suspicious: 0.45
+
+upload:
+  max_size_mb: 500
+  allowed_image: [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+  allowed_video: [".mp4", ".avi", ".mov", ".mkv", ".webm"]
+  allowed_audio: [".wav", ".mp3", ".flac", ".ogg", ".m4a"]
+
+paths:
+  uploads: "./uploads"
+  weights: "../weights"
+  reports: "../reports"
